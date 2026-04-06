@@ -1,0 +1,8 @@
+@import "./styles/tokens.wxss";
+@import "./styles/common.wxss";
+
+page {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+}

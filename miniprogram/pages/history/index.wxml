@@ -1,0 +1,86 @@
+<view class="shell history-shell">
+  <view class="history-search-card">
+    <image class="history-search-icon" src="../../assets/search.png" mode="aspectFit" />
+    <input
+      class="history-search-input"
+      value="{{filters.keyword}}"
+      placeholder="搜索复盘内容..."
+      placeholder-class="placeholder-text"
+      bindinput="handleKeywordInput"
+    />
+  </view>
+
+  <view class="history-range-row">
+    <view
+      wx:for="{{rangeOptions}}"
+      wx:key="value"
+      class="filter-chip {{filters.range === item.value ? 'is-active' : ''}}"
+      data-range="{{item.value}}"
+      bindtap="handleRangeSelect"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <view class="history-mood-row">
+    <view
+      wx:for="{{moods}}"
+      wx:key="id"
+      class="filter-chip mood-filter-chip {{filters.mood === item.id ? 'is-active' : ''}}"
+      data-mood="{{item.id}}"
+      bindtap="handleMoodToggle"
+    >
+      <image class="history-filter-image" src="{{item.image}}" mode="aspectFit" />
+    </view>
+  </view>
+
+  <view wx:if="{{filteredEntries.length === 0}}" class="empty-copy">
+    暂无复盘记录
+  </view>
+
+  <view class="history-list" wx:else>
+    <view wx:for="{{filteredEntries}}" wx:key="date" class="history-item" data-date="{{item.date}}" bindtap="openEntry">
+      <view class="history-item-header">
+        <text class="history-item-date">{{item.displayDate}}</text>
+        <image class="history-card-mood-image" src="{{item.moodImage}}" mode="aspectFit" />
+      </view>
+      <view class="history-item-preview">
+        <text
+          wx:for="{{item.previewSegments}}"
+          wx:key="index"
+          class="history-preview-text {{item.matched ? 'is-match' : ''}}"
+        >{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="history-bottom-bar">
+    <view class="history-bottom-export" bindtap="openExportModal">导出</view>
+  </view>
+
+  <view wx:if="{{exportVisible}}" class="export-overlay">
+    <view class="export-mask" bindtap="closeExportModal"></view>
+    <view class="export-panel">
+      <view class="export-header">
+        <text class="export-title">导出</text>
+        <view class="export-close-button" bindtap="closeExportModal">×</view>
+      </view>
+      <text class="export-copy">选择要导出的时间范围，然后复制内容或下载文件。</text>
+      <view class="export-range-group">
+        <view
+          wx:for="{{rangeOptions}}"
+          wx:key="value"
+          class="filter-chip {{exportRange === item.value ? 'is-active' : ''}}"
+          data-range="{{item.value}}"
+          bindtap="handleExportRangeSelect"
+        >
+          {{item.label}}
+        </view>
+      </view>
+      <view class="export-actions">
+        <view class="export-action-button" bindtap="copyExport">复制内容</view>
+        <view class="export-action-button" bindtap="downloadExport">导出文件</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,32 @@
+<view class="dynamic-section">
+  <view class="section-header review-heading">
+    <view>
+      <text class="section-title">{{title}}</text>
+    </view>
+
+    <view class="action-row">
+      <view wx:if="{{items.length > defaultCount}}" class="ghost-button warn" bindtap="handleRemoveLast">
+        删除
+      </view>
+      <view wx:if="{{showAddButton}}" class="ghost-button" bindtap="handleAdd">添加</view>
+    </view>
+  </view>
+
+  <view class="list-stack">
+    <view wx:for="{{items}}" wx:key="index" class="textarea-wrap">
+      <textarea
+        class="soft-textarea"
+        auto-height
+        cursor-spacing="220"
+        maxlength="-1"
+        value="{{item}}"
+        placeholder="{{placeholders[index] || placeholder}}"
+        placeholder-class="placeholder-text"
+        data-index="{{index}}"
+        bindinput="handleInput"
+        bindfocus="handleFocus"
+      />
+    </view>
+  </view>
+
+</view>

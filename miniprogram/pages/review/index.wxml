@@ -1,0 +1,142 @@
+<view class="shell review-shell">
+  <save-status-bar status="{{saveStatus}}" stuck="{{topbarStuck}}" bind:history="openHistoryPage" />
+
+  <view class="hero-block">
+    <image class="page-title-image" src="../../assets/title.png" mode="aspectFit" />
+  </view>
+
+  <view class="date-card section-card">
+    <view class="date-copy">
+      <text class="date-primary">{{currentDate === today ? '今天' : currentDotDate}}</text>
+      <view class="date-meta">
+        <text class="date-meta-text">{{currentWeekday}}</text>
+        <text class="date-divider">|</text>
+        <text class="date-meta-text">{{currentDotDate}}</text>
+      </view>
+    </view>
+    <picker mode="date" value="{{currentDate}}" bindchange="handleDatePickerChange">
+      <view class="ghost-button date-switch-trigger">切换日期</view>
+    </picker>
+  </view>
+
+  <mood-picker moods="{{moods}}" selected-mood="{{currentEntry.mood}}" bind:select="handleMoodSelect" />
+
+  <view id="section-affirmations">
+    <dynamic-text-list
+      title="自我肯定行动"
+      hint=""
+      field="affirmations"
+      items="{{currentEntry.affirmations}}"
+      default-count="{{3}}"
+      placeholders="{{affirmationPlaceholders}}"
+      examples="{{affirmationExamples}}"
+      bind:change="handleListChange"
+      bind:focus="handleSectionFocus"
+    />
+  </view>
+
+  <view id="section-emotionMoments">
+    <dynamic-text-list
+      title="情绪瞬间"
+      hint=""
+      field="emotionMoments"
+      items="{{currentEntry.emotionMoments}}"
+      default-count="{{2}}"
+      placeholder="写下一个让你印象深刻的情绪片段，哪怕是一个眼神、一句对话、一个瞬间"
+      bind:change="handleListChange"
+      bind:focus="handleSectionFocus"
+    />
+  </view>
+
+  <view id="section-gratitudes">
+    <dynamic-text-list
+      title="三件幸福/感恩的事"
+      hint=""
+      field="gratitudes"
+      items="{{currentEntry.gratitudes}}"
+      default-count="{{3}}"
+      placeholders="{{gratitudePlaceholders}}"
+      examples="{{gratitudeExamples}}"
+      bind:change="handleListChange"
+      bind:focus="handleSectionFocus"
+    />
+  </view>
+
+  <view class="review-text-section" id="section-improvement">
+    <view class="section-header review-heading">
+      <view>
+        <text class="section-title">有待改进的地方</text>
+      </view>
+    </view>
+    <textarea
+      class="soft-textarea"
+      auto-height
+      cursor-spacing="220"
+      maxlength="-1"
+      value="{{currentEntry.improvement}}"
+      data-field="improvement"
+      data-section-id="section-improvement"
+      placeholder="可从习惯、情绪、技能、沟通、节奏、注意力等方面思考"
+      placeholder-class="placeholder-text"
+      bindinput="handleTextInput"
+      bindfocus="handleNativeFieldFocus"
+    />
+  </view>
+
+  <view class="review-text-section" id="section-learned">
+    <view class="section-header review-heading">
+      <view>
+        <text class="section-title">我今日学到了</text>
+      </view>
+    </view>
+    <textarea
+      class="soft-textarea"
+      auto-height
+      cursor-spacing="220"
+      maxlength="-1"
+      value="{{currentEntry.learned}}"
+      data-field="learned"
+      data-section-id="section-learned"
+      placeholder="记录今日其他的收获、观察或感悟，比如学到的小知识、看到的有趣现象、对生活的小思考等"
+      placeholder-class="placeholder-text"
+      bindinput="handleTextInput"
+      bindfocus="handleNativeFieldFocus"
+    />
+  </view>
+
+  <view class="review-text-section" id="section-tomorrowTry">
+    <view class="section-header review-heading">
+      <view>
+        <text class="section-title">明天想试试</text>
+      </view>
+    </view>
+    <textarea
+      class="soft-textarea"
+      auto-height
+      cursor-spacing="220"
+      maxlength="-1"
+      value="{{currentEntry.tomorrowTry}}"
+      data-field="tomorrowTry"
+      data-section-id="section-tomorrowTry"
+      placeholder="写下明天想尝试的微小行动，不用宏大，哪怕只是一件小事，坚持就是进步，例如明天想试试早起5分钟，喝一杯温水"
+      placeholder-class="placeholder-text"
+      bindinput="handleTextInput"
+      bindfocus="handleNativeFieldFocus"
+    />
+  </view>
+
+  <view id="section-notes">
+  <dynamic-text-list
+    title="其他"
+    hint=""
+    field="notes"
+    items="{{currentEntry.notes}}"
+    default-count="{{1}}"
+    show-add-button="{{false}}"
+    placeholder="填写当日额外备注、特殊提醒或临时想法"
+    bind:change="handleListChange"
+    bind:focus="handleSectionFocus"
+  />
+  </view>
+
+</view>

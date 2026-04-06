@@ -1,0 +1,7 @@
+<view class="status-bar {{stuck ? 'is-stuck' : ''}}">
+  <text class="status-text {{status === 'saving' ? 'saving' : ''}}">{{status === 'saving' ? '正在保存...' : '已自动保存'}}</text>
+  <view class="history-entry" bindtap="openHistory">
+    <image class="history-entry-icon" src="../../assets/history.png" mode="aspectFit" />
+    <text class="history-entry-label">历史记录</text>
+  </view>
+</view>

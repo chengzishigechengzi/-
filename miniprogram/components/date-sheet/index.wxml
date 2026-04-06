@@ -1,0 +1,20 @@
+<view wx:if="{{visible}}" class="sheet-mask" bindtap="handleMaskTap">
+  <view class="sheet-card" catchtap="stopBubble">
+    <view class="sheet-head">
+      <text class="sheet-title">切换日期</text>
+      <view class="sheet-close" bindtap="closeSheet">收起</view>
+    </view>
+
+    <view class="preset-row">
+      <view class="sheet-chip" data-offset="-1" bindtap="choosePreset">昨天</view>
+      <view class="sheet-chip" data-offset="-2" bindtap="choosePreset">前天</view>
+    </view>
+
+    <picker mode="date" value="{{selectedDate}}" end="{{today}}" bindchange="handlePickerChange">
+      <view class="picker-card">
+        <text class="picker-label">选择任意历史日期</text>
+        <text class="picker-value">{{selectedDate}}</text>
+      </view>
+    </picker>
+  </view>
+</view>

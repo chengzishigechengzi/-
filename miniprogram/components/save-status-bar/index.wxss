@@ -1,0 +1,63 @@
+@import "../../styles/common.wxss";
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  min-height: 128rpx;
+  margin: 0 -32rpx;
+  padding: 0 32rpx;
+  background: transparent;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.status-bar.is-stuck {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.status-text {
+  font-size: 28rpx;
+  line-height: 40rpx;
+  color: #6b7280;
+}
+
+.status-text.saving {
+  color: #166534;
+}
+
+.history-entry {
+  min-height: 64rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  background: #dff6ba;
+  color: #1e3a2a;
+  font-size: 24rpx;
+  line-height: 32rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+
+.history-entry-icon {
+  width: 36rpx;
+  height: 36rpx;
+  display: block;
+  flex-shrink: 0;
+}
+
+.history-entry-label {
+  font-size: 24rpx;
+  line-height: 32rpx;
+  color: #1e3a2a;
+}

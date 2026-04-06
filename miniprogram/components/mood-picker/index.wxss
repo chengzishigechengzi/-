@@ -1,0 +1,65 @@
+@import "../../styles/common.wxss";
+
+.mood-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.mood-heading {
+  margin-bottom: 0;
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 156rpx);
+  justify-content: space-between;
+  column-gap: 0;
+  row-gap: 24rpx;
+}
+
+.mood-card {
+  width: 156rpx;
+  height: 180rpx;
+  padding: 18rpx 8rpx 14rpx;
+  box-sizing: border-box;
+  border-radius: 32rpx;
+  background: #ffffff;
+  border: 2rpx solid rgba(34, 197, 94, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.08);
+}
+
+.mood-card.active {
+  background: #a4e638;
+  border-color: #a4e638;
+  box-shadow: 0 20rpx 30rpx rgba(164, 230, 56, 0.2);
+}
+
+.mood-emoji {
+  font-size: 66rpx;
+  line-height: 88rpx;
+}
+
+.mood-image {
+  width: 110rpx;
+  height: 110rpx;
+  display: block;
+  flex-shrink: 0;
+}
+
+.mood-label {
+  font-size: 28rpx;
+  line-height: 40rpx;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.mood-card.active .mood-label {
+  color: #ffffff;
+}

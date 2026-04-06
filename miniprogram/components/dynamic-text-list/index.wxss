@@ -1,0 +1,29 @@
+@import "../../styles/common.wxss";
+
+.dynamic-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.review-heading {
+  margin-bottom: 0;
+}
+
+.list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.textarea-wrap {
+  position: relative;
+}
+
+.textarea-wrap .soft-textarea {
+  min-height: 164rpx;
+}
+
+.placeholder-text {
+  color: var(--text-tertiary);
+}

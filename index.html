@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>每日复盘</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-gradient" aria-hidden="true"></div>
+    <div class="page-shell">
+      <div class="phone-frame">
+        <header class="app-topbar" id="appTopbar">
+          <div class="save-status" id="saveStatus">已自动保存</div>
+          <button class="history-trigger" id="openHistoryButton" type="button">
+            <img class="history-trigger-icon" alt="" src="https://www.figma.com/api/mcp/asset/b94fa9cc-4243-4879-9135-81e51a33a1f6" />
+            <span>历史记录</span>
+          </button>
+        </header>
+
+        <main class="review-app">
+          <section class="hero-header">
+            <h1>每日复盘</h1>
+            <p>记录每一天的成长与感悟</p>
+          </section>
+
+          <section class="date-card">
+            <div class="date-copy">
+              <strong id="datePrimary">今天</strong>
+              <p class="date-meta">
+                <span id="dateWeekday">星期日</span>
+                <span class="date-divider">|</span>
+                <span id="dateValue">2026.04.05</span>
+              </p>
+            </div>
+            <button class="date-switch-button" id="openDateSheetButton" type="button">切换日期</button>
+            <input class="native-date-input" id="reviewDateInput" type="date" />
+          </section>
+
+          <section class="mood-panel">
+            <div class="panel-heading">
+              <h2>今天心情</h2>
+              <p id="moodSummaryCopy">选一个最贴近今天状态的情绪，让这一天有个落点。</p>
+            </div>
+            <div class="mood-grid" id="moodGrid"></div>
+          </section>
+
+          <section id="reviewSections" class="section-list"></section>
+        </main>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="historyOverlay">
+      <div class="history-sheet">
+        <header class="history-header">
+          <div class="history-title-row">
+            <button class="back-trigger" id="closeHistoryButton" type="button" aria-label="返回">
+              <img class="back-icon" alt="" src="https://www.figma.com/api/mcp/asset/9a9476a6-b539-405f-8df1-d8c4f30d0fd8" />
+            </button>
+            <h2>历史记录</h2>
+          </div>
+          <button class="history-export-button" id="exportJsonButton" type="button">
+            <img class="history-export-icon" alt="" src="https://www.figma.com/api/mcp/asset/f3b2744f-1381-45d2-aee9-e2f6c0dc5ba9" />
+            <span>导出</span>
+          </button>
+        </header>
+
+        <section class="history-search-card">
+          <img class="history-search-icon" alt="" src="https://www.figma.com/api/mcp/asset/ae346b37-4e4f-4d4d-8c15-415fbe4c6840" />
+          <input class="history-search-input" id="keywordInput" type="search" placeholder="搜索复盘内容..." />
+        </section>
+
+        <section class="history-range-row" id="rangeFilters"></section>
+
+        <section class="history-mood-row" id="historyMoodFilters"></section>
+
+        <section class="history-list" id="historyList"></section>
+        <div class="empty-card hidden" id="historyEmpty">
+          暂无复盘记录
+        </div>
+
+        <div class="history-hidden-tools hidden">
+          <button class="subtle-button" id="exportCsvButton" type="button">导出 CSV</button>
+          <button class="subtle-button" id="importButton" type="button">导入备份</button>
+          <input id="importFileInput" type="file" accept=".json,.csv" hidden />
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="exportOverlay">
+      <div class="overlay-mask" data-close-overlay="export"></div>
+      <div class="sheet-panel export-panel">
+        <div class="sheet-header export-header">
+          <div class="export-heading-block">
+            <div class="export-title-row">
+              <h3>导出</h3>
+              <button class="export-close-button" data-close-overlay="export" type="button" aria-label="关闭">×</button>
+            </div>
+            <p>选择要导出的时间范围，然后复制内容或下载文件。</p>
+          </div>
+        </div>
+
+        <div class="export-range-group" id="exportRangeFilters"></div>
+
+        <div class="export-actions">
+          <button class="subtle-button export-action-button" id="copyExportButton" type="button">复制内容</button>
+          <button class="subtle-button export-action-button" id="downloadExportButton" type="button">导出文件</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="./web-app.js"></script>
+  </body>
+</html>

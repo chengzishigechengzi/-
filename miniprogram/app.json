@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/review/index",
+    "pages/history/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "每日复盘",
+    "navigationBarBackgroundColor": "#F4F7F1",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4F7F1",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "../sitemap.json"
+}

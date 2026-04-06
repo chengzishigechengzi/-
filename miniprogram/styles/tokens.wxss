@@ -1,0 +1,24 @@
+:root,
+page {
+  --green-50: #f0fdf4;
+  --green-100: #e4f8c9;
+  --green-200: #dff6ba;
+  --green-300: #cdef8f;
+  --green-400: #b7e95d;
+  --green-500: #a4e638;
+  --green-600: #7cbf2d;
+  --green-700: #166534;
+  --bg-page: #f0fdf4;
+  --bg-card: rgba(255, 255, 255, 0.96);
+  --bg-soft: #ffffff;
+  --bg-chip: #dff6ba;
+  --border-soft: rgba(34, 197, 94, 0.12);
+  --text-primary: #1e3a2a;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+  --success: #166534;
+  --danger: #b95d5d;
+  --shadow-soft: 0 2rpx 6rpx rgba(0, 0, 0, 0.08);
+  --radius-card: 32rpx;
+  --radius-pill: 999rpx;
+}

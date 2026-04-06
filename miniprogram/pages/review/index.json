@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "mood-picker": "/components/mood-picker/index",
+    "dynamic-text-list": "/components/dynamic-text-list/index",
+    "save-status-bar": "/components/save-status-bar/index",
+    "date-sheet": "/components/date-sheet/index"
+  },
+  "navigationBarTitleText": "每日复盘"
+}
